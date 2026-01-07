@@ -1,0 +1,175 @@
+United nations Css
+/* Grundkonfiguration */
+:root {
+    --un-blue: #008CBA;
+    --dark-bg: #121212;
+    --text-light: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Hero Bereich */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('https://cdn.britannica.com/32/4832-050-FA7BA7C0/Flag-United-Nations.jpg') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+.top-label {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+    color: var(--un-blue);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    margin: 20px 0;
+}
+
+.outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px white;
+}
+
+.button-group {
+    margin-top: 30px;
+}
+
+.btn-primary, .btn-outline {
+    display: inline-block;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 700;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--un-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #005f7a;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: black;
+}
+
+/* Über Uns Bereich */
+.about {
+    padding: 100px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.about-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.highlight-text {
+    font-size: 1.3rem;
+    color: var(--un-blue);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.stats-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--un-blue);
+}
+
+.un-shield {
+    background: #e0e0e0;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    font-size: 6rem;
+    font-weight: 900;
+    color: #bbb;
+}
+
+/* JS-Klassen für Einblend-Effekt */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .about-wrapper { grid-template-columns: 1fr; }
+}

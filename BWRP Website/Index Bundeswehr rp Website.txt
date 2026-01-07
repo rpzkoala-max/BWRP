@@ -1,0 +1,208 @@
+
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bundeswehr RP | HQ Datenbank</title>
+    <style>
+        :root {
+            --bw-gold: #f1c40f;
+            --bw-dark: #121212;
+            --bw-card: #1e1e24;
+            --bw-text: #e0e0e0;
+            --bw-red: #8b0000;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bw-dark); color: var(--bw-text); margin: 0; padding-bottom: 80px; line-height: 1.6; }
+        
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1590231398551-344473855581?q=80&w=1500');
+            background-size: cover; height: 150px; display: flex; justify-content: center; align-items: center; border-bottom: 4px solid var(--bw-gold);
+        }
+
+        /* NAVIGATION & DROPDOWN */
+        nav { background: #1a1a1a; position: sticky; top: 0; display: flex; justify-content: center; padding: 10px; z-index: 1000; border-bottom: 2px solid var(--bw-gold); gap: 10px; }
+        
+        .nav-item { position: relative; display: inline-block; }
+        
+        nav button { background: none; border: none; color: #ccc; padding: 10px 20px; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 1rem; transition: 0.3s; }
+        nav button:hover, nav button.active { color: var(--bw-gold); }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1a1a1a;
+            min-width: 250px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+            z-index: 1;
+            border: 1px solid #333;
+            border-top: 2px solid var(--bw-gold);
+        }
+
+        .dropdown-content button {
+            color: #ccc;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            text-align: left;
+            text-transform: none;
+            font-weight: normal;
+            border-bottom: 1px solid #222;
+        }
+
+        .dropdown-content button:hover { background-color: #222; color: var(--bw-gold); }
+        .nav-item:hover .dropdown-content { display: block; }
+
+        /* LAYOUT */
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .active-tab { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .big-card {
+            background-color: var(--bw-card); border-radius: 12px; padding: 40px; margin-bottom: 30px;
+            border-left: 8px solid var(--bw-gold); box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+        }
+
+        .card-header { border-bottom: 1px solid #444; margin-bottom: 25px; padding-bottom: 15px; }
+        .card-title { font-size: 2.2rem; font-weight: bold; color: white; margin: 0; }
+        
+        .card-body { display: flex; gap: 40px; align-items: flex-start; }
+        .card-info { flex: 1; font-size: 1.2rem; }
+        .card-info strong { color: var(--bw-gold); display: block; margin-bottom: 5px; margin-top: 15px; }
+
+        .card-image-large {
+            width: 250px; height: 300px; background: #2d3e30; border: 2px solid #3a4a3c;
+            border-radius: 8px; display: flex; justify-content: center; align-items: center; overflow: hidden;
+        }
+        .card-image-large img { width: 90%; height: 90%; object-fit: contain; }
+
+        .full-description { margin-top: 30px; font-size: 1.1rem; line-height: 2; color: #ddd; }
+        
+        .btn-store {
+            display: inline-block; padding: 15px 40px; background: var(--bw-gold); color: black;
+            text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 30px; text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<header><h1>BUNDESWEHR RP | HQ DATENBANK</h1></header>
+
+<nav>
+    <button onclick="showTab('ranks', this)" class="active">Dienstgrade</button>
+    
+    <div class="nav-item">
+        <button>Divisionen ▾</button>
+        <div class="dropdown-content">
+            <button onclick="showTab('div-mp', this)">Militärpolizei</button>
+            <button onclick="showTab('div-ksk', this)">Kommando Spezialkräfte</button>
+            <button onclick="showTab('div-wach', this)">Wachbataillon</button>
+            <button onclick="showTab('div-san', this)">Sanitätsdienst</button>
+            <button onclick="showTab('div-marine', this)">Marine</button>
+            <button onclick="showTab('div-un', this)">United Nations</button>
+            <button onclick="showTab('div-abc', this)">ABC-Abwehr</button>
+            <button onclick="showTab('div-raider', this)">Raider (Opposition)</button>
+        </div>
+    </div>
+
+    <button onclick="showTab('rules', this)">Regelwerk</button>
+</nav>
+
+<div class="container">
+
+    <div id="ranks" class="tab-content active-tab">
+        <h2 style="color:var(--bw-gold)">Dienstgradübersicht</h2>
+        <div id="rank-container"></div>
+    </div>
+
+    <div id="div-mp" class="tab-content">
+        <div class="big-card" style="border-left-color: #0066cc;">
+            <div class="card-header"><h2 class="card-title">Militärpolizei (Feldjägerwesen)</h2></div>
+            <div class="card-body">
+                <div class="card-info">
+                    <strong>Hauptaufgaben</strong>
+                    Die Feldjäger sind für die militärische Ordnung und Disziplin zuständig. Sie kontrollieren den militärischen Verkehr und führen Ermittlungen bei Straftaten innerhalb der Truppe durch.
+                    <strong>Ausrüstung & Privilegien</strong>
+                    Zugriff auf Handschellen, Dienstfahrzeuge mit Blaulicht und spezielle Absperrgitter.
+                </div>
+                <div class="card-image-large"><img src="mp_logo.png" alt="MP"></div>
+            </div>
+            <div class="full-description">
+                Hier kannst du jetzt beliebig viel Text schreiben. Erkläre die verschiedenen Dienstgrade innerhalb der MP, die Funkcodes oder die speziellen Verhaltensregeln im Einsatz. 
+                <br><br>
+                Zusätzlicher Absatz: Die MP arbeitet eng mit dem Generalstab zusammen, um die Sicherheit im HQ zu gewährleisten.
+            </div>
+            <a href="#" class="btn-store">In den Dienst eintreten</a>
+        </div>
+    </div>
+
+    <div id="div-ksk" class="tab-content">
+        <div class="big-card" style="border-left-color: #8b0000;">
+            <div class="card-header"><h2 class="card-title">Kommando Spezialkräfte (KSK)</h2></div>
+            <div class="card-body">
+                <div class="card-info">
+                    <strong>Elite der Bundeswehr</strong>
+                    Das KSK führt Operationen durch, die eine besonders hohe Geheimhaltung und Präzision erfordern.
+                </div>
+                <div class="card-image-large"><img src="ksk_logo.png" alt="KSK"></div>
+            </div>
+            <div class="full-description">
+                Beschreibe hier das harte Auswahlverfahren. Wer zum KSK will, muss körperlich und geistig an seine Grenzen gehen.
+            </div>
+        </div>
+    </div>
+
+    <div id="div-raider" class="tab-content">
+        <div class="big-card" style="border-left-color: #e67e22;">
+            <div class="card-header"><h2 class="card-title">Raider (Opposition)</h2></div>
+            <div class="full-description">
+                Die Raider sind keine offizielle Division der Bundeswehr, sondern eine paramilitärische Gruppe. Ihr Ziel ist die Destabilisierung der Region.
+            </div>
+        </div>
+    </div>
+
+    <div id="rules" class="tab-content">
+        <div class="big-card">
+            <h2 class="card-title">Zentrale Dienstvorschrift</h2>
+            <a href="https://docs.google.com/document/d/1sKIz3kIh2E0VmW5jmcYaQjJ8pB5SZipU4xqaFMoJ56s/edit?usp=sharing" class="btn-store" target="_blank">Google Docs öffnen</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Rang-Daten (Abgekürzt für das Beispiel)
+    const ranks = [
+        {id: "OR-1", name: "Schütze"}, {id: "OR-2", name: "Gefreiter"},
+        {id: "OR-5", name: "Unteroffizier"}, {id: "OF-9", name: "General"}
+        // Hier deine komplette Liste von vorhin einfügen!
+    ];
+
+    const container = document.getElementById('rank-container');
+    ranks.forEach(r => {
+        container.innerHTML += `
+            <div class="big-card">
+                <div class="card-header"><h2 class="card-title">[${r.id}] ${r.name}</h2></div>
+                <div class="card-body">
+                    <div class="card-info">Einstufung: Offiziell</div>
+                    <div class="card-image-large"><img src="${r.name.toLowerCase()}.png" alt="${r.name}"></div>
+                </div>
+            </div>`;
+    });
+
+    function showTab(id, btn) {
+        let contents = document.getElementsByClassName('tab-content');
+        for (let c of contents) { c.classList.remove('active-tab'); }
+        
+        const target = document.getElementById(id);
+        if(target) target.classList.add('active-tab');
+        
+        let btns = document.getElementsByTagName('button');
+        for (let b of btns) { b.classList.remove('active'); }
+        btn.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

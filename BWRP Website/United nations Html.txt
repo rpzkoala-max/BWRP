@@ -1,0 +1,61 @@
+United nations Html
+
+
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UN Peacekeepers | Globaler Frieden</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="top-label">United Nations Mission</span>
+            <h1>UN-SOLDATEN: <br><span class=">DIE BLAUHELME</span></h1>
+            <p>Einsatz für die Menschlichkeit. Schutz für die Wehrlosen. Frieden für die Welt.</p>
+            <div class="button-group">
+                <a href="#about" class="btn-primary">Unsere Mission</a>
+                <a href="#" class="btn-outline">Einsatzgebiete</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-info reveal">
+                    <h2 class="section-title">Über Uns</h2>
+                    <p class="highlight-text">Wir sind keine Armee des Krieges, sondern eine Kraft des Friedens.</p>
+                    <p>Seit Jahrzehnten entsenden die Vereinten Nationen Soldaten aus aller Welt in Krisengebiete. Unsere Aufgabe ist es, Waffenstillstände zu überwachen, Zivilisten vor Gewalt zu schützen und den Grundstein für eine stabile Zukunft zu legen.</p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="120">0</span>
+                            <span class="stat-label">Nationen</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="75">0</span>
+                            <span class="stat-label">Jahre Missionen</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="100">0</span>
+                            <span class="stat-label">Prozent Einsatz</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual reveal">
+                    <div class="un-shield">
+                        <span>UN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

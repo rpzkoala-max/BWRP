@@ -1,0 +1,49 @@
+united nations Js
+// Funktion für das Hochzählen der Zahlen
+const animateCounters = () => {
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 100;
+
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const increment = target / speed;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(updateCount, 20);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCount();
+    });
+};
+
+// Scroll-Reveal Effekt (Elemente erscheinen beim Scrollen)
+const revealElements = () => {
+    const reveals = document.querySelectorAll('.reveal');
+    const windowHeight = window.innerHeight;
+
+    reveals.forEach(el => {
+        const revealTop = el.getBoundingClientRect().top;
+        const revealPoint = 150;
+
+        if (revealTop < windowHeight - revealPoint) {
+            if (!el.classList.contains('active')) {
+                el.classList.add('active');
+                // Falls es die Statistik-Sektion ist, Zahlen starten
+                if (el.querySelector('.stat-number')) {
+                    animateCounters();
+                }
+            }
+        }
+    });
+};
+
+// Event Listener beim Scrollen
+window.addEventListener('scroll', revealElements);
+
+// Einmal beim Laden prüfen
+window.onload = revealElements;
